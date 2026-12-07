@@ -14,6 +14,7 @@ import davidBoisonImage from "../../public/team/david-boison.webp";
 import oliverAkubiaImage from "../../public/team/oliver-akubia.webp";
 import josephBoatengImage from "../../public/team/joseph-boateng.webp";
 import jacobYeboahImage from "../../public/team/jacob-yeboah.webp";
+import companyOverviewImage from "../../public/company-overview.webp";
 import {
   ArrowRight,
   Award,
@@ -311,12 +312,12 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-2xl">
+            <div className="relative mx-auto aspect-[3/2] w-full max-w-2xl">
               <div className="absolute inset-0 rounded-[40px] bg-gradient-to-br from-violet-500/10 to-blue-500/10 blur-3xl" />
               <div className="relative h-full overflow-hidden rounded-[40px] border border-slate-800 shadow-xl">
                 <OptimizedImage
-                  src={jacobYeboahImage}
-                  alt="Mr. Jacob Yeboah"
+                  src={companyOverviewImage}
+                  alt="Three YEMC leaders posing together at a company event"
                   loading="eager"
                   className="h-full w-full object-contain object-center"
                 />
