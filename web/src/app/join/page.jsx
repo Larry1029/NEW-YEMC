@@ -204,16 +204,24 @@ export default function JoinPage() {
               <div className="overflow-hidden bg-slate-900 border border-slate-800 rounded-3xl md:rounded-[40px] p-8 md:p-12">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {isMembershipApplication ? (
-                    <div className="-mx-8 -mt-8 md:-mx-12 md:-mt-12 border-b border-slate-800 bg-gradient-to-br from-violet-950 to-slate-900 px-8 py-8 md:px-12 md:py-10">
-                      <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">
-                        Join our community
-                      </p>
-                      <h2 className="mt-2 font-plus-jakarta text-2xl font-extrabold text-white md:text-3xl">
-                        Take your next step with YEMC
-                      </h2>
-                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
-                        Share a little about yourself and our team will be in touch.
-                      </p>
+                    <div className="-mx-8 -mt-8 overflow-hidden border-b border-slate-800 md:-mx-12 md:-mt-12">
+                      <div className="relative isolate h-52 md:h-64">
+                        <OptimizedImage
+                          src={conferenceImage}
+                          alt="YEMC conference attendees"
+                          loading="eager"
+                          className="absolute inset-0 h-full w-full object-cover object-[center_42%]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-slate-950/5" />
+                        <div className="absolute inset-x-5 bottom-5 md:inset-x-8 md:bottom-7">
+                          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-violet-200">
+                            Join our community
+                          </p>
+                          <h2 className="font-plus-jakarta text-2xl font-extrabold text-white md:text-4xl">
+                            Take your next step with YEMC
+                          </h2>
+                        </div>
+                      </div>
                     </div>
                   ) : (
                   <div className="-mx-8 -mt-8 md:-mx-12 md:-mt-12 overflow-hidden border-b border-slate-800">
