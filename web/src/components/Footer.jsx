@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router";
 import logoSrc from "../public/yef-logo.jpg";
 import OptimizedImage from "./OptimizedImage";
 
@@ -25,8 +26,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10 mb-10 md:mb-12 lg:mb-16 lg:gap-x-14">
           <div className="col-span-1 lg:col-span-1">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="flex items-center justify-center gap-2 mb-4 md:mb-5 lg:mb-6 md:justify-start"
             >
               <OptimizedImage
@@ -38,7 +39,7 @@ export default function Footer() {
               <span className="text-white font-bold text-xl md:text-2xl tracking-tight">
                 YEMC
               </span>
-            </a>
+            </Link>
             <p className="text-slate-400 mb-5 md:mb-6 lg:mb-8 leading-relaxed text-sm md:text-base">
               Raising the next generation of Christian business executives.
             </p>

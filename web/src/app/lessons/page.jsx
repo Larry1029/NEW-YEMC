@@ -1,4 +1,5 @@
 "use client";
+import { Link } from "react-router";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
@@ -481,12 +482,12 @@ export default function LessonsPage() {
                 <p className="text-slate-400 text-sm text-center">
                   <strong className="text-white">Note:</strong> Materials are
                   available exclusively to registered YEMC participants.
-                  <a
-                    href="/contact"
+                  <Link
+                    to="/contact"
                     className="text-violet-400 hover:text-violet-300 ml-1"
                   >
                     Contact us
-                  </a>{" "}
+                  </Link>{" "}
                   to get access.
                 </p>
               </div>

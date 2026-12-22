@@ -1,4 +1,5 @@
 "use client";
+import { Link } from "react-router";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
@@ -246,18 +247,18 @@ export default function ContactPage() {
                   transformative programs.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="/lessons"
+                  <Link
+                    to="/lessons"
                     className="bg-white text-slate-950 px-8 py-4 rounded-2xl font-bold hover:bg-violet-100 transition-all"
                   >
                     View Programs
-                  </a>
-                  <a
-                    href="/#about"
+                  </Link>
+                  <Link
+                    to="/#about"
                     className="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold border border-slate-800 hover:border-violet-500 transition-all"
                   >
                     Learn More
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

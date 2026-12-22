@@ -1,4 +1,5 @@
 "use client";
+import { Link } from "react-router";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
@@ -263,12 +264,12 @@ export default function CommunityPage() {
                   Become part of Africa's premier community of faith-driven
                   business leaders.
                 </p>
-                <a
-                  href="/contact"
+                <Link
+                  to="/contact"
                   className="bg-white text-slate-950 px-10 py-5 rounded-2xl font-extrabold text-lg hover:bg-violet-100 transition-all hover:scale-105 shadow-xl inline-block"
                 >
                   Apply Now
-                </a>
+                </Link>
               </div>
             </div>
           </div>

@@ -6,6 +6,7 @@ import Testimonials from "../components/Testimonials";
 import Footer from "../components/Footer";
 import OptimizedImage from "../components/OptimizedImage";
 import { ArrowRight, CheckCircle2, Users } from "lucide-react";
+import { Link } from "react-router";
 export default function HomePage() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
@@ -214,15 +215,15 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-                <a
-                  href="/about"
+                <Link
+                  to="/about"
                   className="group inline-flex items-center gap-2 text-white font-bold text-sm md:text-base lg:text-lg hover:text-violet-400 transition-colors"
                 >
                   Learn more about our mission
                   <ArrowRight
                     className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -248,13 +249,13 @@ export default function HomePage() {
                   Join hundreds of young executives who are growing in faith,
                   strategy, and influence.
                 </p>
-                <a
-                  href="/join"
+                <Link
+                  to="/join"
                   className="bg-white text-slate-950 px-6 md:px-8 lg:px-10 py-3 md:py-4 lg:py-5 rounded-xl md:rounded-2xl font-extrabold text-sm md:text-base lg:text-lg hover:bg-violet-100 transition-all hover:scale-105 shadow-xl inline-flex items-center gap-2"
                 >
                   Become a Member
                   <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

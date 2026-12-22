@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { Link } from "react-router";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
@@ -173,12 +174,12 @@ export default function AboutPage() {
                 ))}
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="/join" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:from-violet-500 hover:to-blue-500">
+                <Link to="/join" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:from-violet-500 hover:to-blue-500">
                   Apply to YEMC <ArrowRight size={16} />
-                </a>
-                <a href="/lessons" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-500/60 hover:bg-slate-800">
+                </Link>
+                <Link to="/lessons" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-500/60 hover:bg-slate-800">
                   Explore Lessons
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -214,8 +215,8 @@ export default function AboutPage() {
                   ))}
                 </div>
                 <div className="flex gap-4">
-                  <a href="/join" className="inline-flex items-center justify-center rounded-full bg-violet-500 px-8 py-4 text-sm font-semibold text-slate-950 transition hover:bg-violet-400">Apply to YEMC</a>
-                  <a href="/lessons" className="inline-flex items-center justify-center rounded-full border border-slate-800 bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition hover:border-violet-500">Explore Lessons</a>
+                  <Link to="/join" className="inline-flex items-center justify-center rounded-full bg-violet-500 px-8 py-4 text-sm font-semibold text-slate-950 transition hover:bg-violet-400">Apply to YEMC</Link>
+                  <Link to="/lessons" className="inline-flex items-center justify-center rounded-full border border-slate-800 bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition hover:border-violet-500">Explore Lessons</Link>
                 </div>
               </div>
               <div className="grid h-[540px] grid-cols-2 grid-rows-2 gap-6">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "react-router";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "motion/react";
 import Header from "../../components/Header";
@@ -330,12 +331,12 @@ export default function GalleryPage() {
             <p className="text-slate-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
               Create your own moments of transformation, growth, and unparalleled impact alongside our leadership team.
             </p>
-            <a
-              href="/join"
+            <Link
+              to="/join"
               className="inline-block px-10 py-5 bg-white text-slate-950 font-extrabold text-lg rounded-full shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_50px_rgba(255,255,255,0.4)] hover:bg-violet-50 hover:scale-105 transition-all duration-300 uppercase tracking-widest"
             >
               Get Started Today
-            </a>
+            </Link>
           </motion.div>
         </section>
       </main>

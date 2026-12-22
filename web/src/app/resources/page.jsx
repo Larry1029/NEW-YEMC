@@ -1,4 +1,5 @@
 "use client";
+import { Link } from "react-router";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
@@ -287,18 +288,18 @@ export default function ResourcesPage() {
                   your success.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="/lessons"
+                  <Link
+                    to="/lessons"
                     className="bg-white text-slate-950 px-10 py-5 rounded-2xl font-extrabold text-lg hover:bg-violet-100 transition-all hover:scale-105 shadow-xl"
                   >
                     View Programs
-                  </a>
-                  <a
-                    href="/contact"
+                  </Link>
+                  <Link
+                    to="/contact"
                     className="bg-slate-900 text-white px-10 py-5 rounded-2xl font-extrabold text-lg border border-slate-800 hover:border-violet-500 transition-all"
                   >
                     Learn More
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

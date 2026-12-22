@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 import card1Src from "../public/632A81(464) - Copy.jpg";
 import card2Src from "../public/632A81(323) - Copy.jpg";
 import card3Src from "../public/632A81(198) - Copy.jpg";
@@ -143,12 +144,12 @@ export default function Hero() {
             <span className="block">of young business executives</span>
           </h2>
           
-          <a href="/join" className="hero-button-enter group mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-xl shadow-violet-950/30 transition-all hover:scale-105 hover:bg-violet-100 md:mt-9 md:px-7 md:py-3.5">
+          <Link to="/join" className="hero-button-enter group mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-xl shadow-violet-950/30 transition-all hover:scale-105 hover:bg-violet-100 md:mt-9 md:px-7 md:py-3.5">
             Become a Member
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-950 text-white transition-transform group-hover:translate-x-1">
               <ArrowRight size={14} />
             </span>
-          </a>
+          </Link>
         </div>
 
         <div className="relative left-1/2 mx-auto mt-10 h-[300px] w-screen max-w-none -translate-x-1/2 sm:h-[320px] md:left-auto md:mt-12 md:h-[410px] md:w-full md:max-w-[1450px] md:translate-x-0 lg:h-[475px]">

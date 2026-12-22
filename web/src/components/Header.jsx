@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { ChevronRight, ChevronDown } from "lucide-react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import logoSrc from "../public/yef-logo.jpg";
 import OptimizedImage from "./OptimizedImage";
 export default function Header({ hideUntilScroll = false }) {
@@ -34,7 +34,7 @@ export default function Header({ hideUntilScroll = false }) {
       >
         <div className={`w-full mx-auto flex flex-col justify-center rounded-3xl border border-transparent transition-all duration-300 max-w-[1600px] ${isScrolled ? `md:max-w-5xl md:h-20 md:px-5 ${isMenuOpen ? "bg-transparent shadow-none backdrop-blur-none" : "bg-slate-950/45 shadow-xl backdrop-blur-xl"} md:border md:border-white/10` : "md:h-24 bg-transparent md:border-0 md:px-4 lg:px-4"}`}>
           <div className="flex items-center justify-between bg-transparent md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:justify-items-stretch rounded-3xl md:rounded-none px-5 py-3 md:px-0 md:py-0 w-full">
-            <a href="/" className="flex items-center gap-2 group">
+            <Link to="/" className="flex items-center gap-2 group">
               <OptimizedImage
                 loading="eager"
                 fetchPriority="high"
@@ -48,7 +48,7 @@ export default function Header({ hideUntilScroll = false }) {
               >
                 YEMC
               </span>
-            </a>
+            </Link>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               type="button"
@@ -65,16 +65,16 @@ export default function Header({ hideUntilScroll = false }) {
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.href;
                 return (
-                  <a
+                  <Link
                     key={link.name}
-                    href={link.href}
+                    to={link.href}
                     className={`font-medium text-sm transition-colors ${isActive
                         ? "text-violet-400 font-bold"
                         : "text-slate-300 hover:text-white"
                       }`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 );
               })}
               <div
@@ -101,16 +101,16 @@ export default function Header({ hideUntilScroll = false }) {
                       {resourcesLinks.map((link) => {
                         const isActive = location.pathname === link.href;
                         return (
-                          <a
+                          <Link
                             key={link.name}
-                            href={link.href}
+                            to={link.href}
                             className={`block px-6 py-3 transition-colors ${isActive
                                 ? "text-white bg-violet-600 font-semibold"
                                 : "text-slate-300 hover:text-white hover:bg-slate-800"
                               }`}
                           >
                             {link.name}
-                          </a>
+                          </Link>
                         );
                       })}
                     </div>
@@ -118,8 +118,8 @@ export default function Header({ hideUntilScroll = false }) {
                 )}
               </div>
             </nav>
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="hidden md:flex items-center justify-self-end gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-violet-100 group"
             >
               Contact Us
@@ -127,7 +127,7 @@ export default function Header({ hideUntilScroll = false }) {
                 size={16}
                 className="group-hover:translate-x-1 transition-transform"
               />
-            </a>
+            </Link>
           </div>
           {isMenuOpen && (
             <nav
@@ -138,9 +138,9 @@ export default function Header({ hideUntilScroll = false }) {
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.href;
                 return (
-                  <a
+                  <Link
                     key={link.name}
-                    href={link.href}
+                    to={link.href}
                     onClick={() => setIsMenuOpen(false)}
                     className={`font-medium text-base py-2 px-3 rounded-lg transition-all ${isActive
                         ? "text-white bg-violet-600 font-bold"
@@ -148,7 +148,7 @@ export default function Header({ hideUntilScroll = false }) {
                       }`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 );
               })}
               <div>
@@ -171,9 +171,9 @@ export default function Header({ hideUntilScroll = false }) {
                     {resourcesLinks.map((link) => {
                       const isActive = location.pathname === link.href;
                       return (
-                        <a
+                        <Link
                           key={link.name}
-                          href={link.href}
+                          to={link.href}
                           onClick={() => setIsMenuOpen(false)}
                           className={`block font-medium py-2 px-3 rounded-lg transition-all ${isActive
                               ? "text-white bg-violet-600 font-semibold"
@@ -181,19 +181,19 @@ export default function Header({ hideUntilScroll = false }) {
                             }`}
                         >
                           {link.name}
-                        </a>
+                        </Link>
                       );
                     })}
                   </div>
                 )}
               </div>
-              <a
-                href="/contact"
+              <Link
+                to="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className="bg-gradient-to-r from-violet-600 to-blue-600 text-white px-6 py-3 rounded-xl font-bold text-center mt-2"
               >
                 Contact Us
-              </a>
+              </Link>
             </nav>
           )}
         </div>
