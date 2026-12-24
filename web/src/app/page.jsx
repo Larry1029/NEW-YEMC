@@ -229,21 +229,15 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="grid grid-cols-3 md:grid-cols-5">
+            <div className="columns-2 gap-1 md:columns-3">
               {initiativeImages.map((image, index) => (
-                <div
-                  key={index}
-                  className={`${index === 0 ? "col-span-2 row-span-2" : ""} relative min-h-24 ${index === 0 ? "md:min-h-64" : "md:min-h-32"}`}
-                >
+                <div key={index} className="relative mb-1 break-inside-avoid">
                   <OptimizedImage
                     src={image}
                     alt={`YEMC initiative dinner ${index + 1}`}
                     loading={index < 5 ? "eager" : "lazy"}
-                    className="h-full w-full object-cover rounded-none"
+                    className="block h-auto w-full rounded-none"
                   />
-                  {index === 0 && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                  )}
                 </div>
               ))}
             </div>
