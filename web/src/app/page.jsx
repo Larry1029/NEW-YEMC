@@ -1,11 +1,11 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Testimonials from "../components/Testimonials";
 import Footer from "../components/Footer";
 import OptimizedImage from "../components/OptimizedImage";
-import { ArrowRight, CheckCircle2, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, Users, X } from "lucide-react";
 import { Link } from "react-router";
 import initiativeImage1 from "../public/1.jpeg";
 import initiativeImage2 from "../public/2.jpeg";
@@ -23,6 +23,8 @@ import initiativeImage13 from "../public/13.jpeg";
 import initiativeImage14 from "../public/14.jpeg";
 import initiativeImage15 from "../public/15.jpeg";
 export default function HomePage() {
+  const [isInitiativeAdOpen, setIsInitiativeAdOpen] = useState(false);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       return;
@@ -48,6 +50,41 @@ export default function HomePage() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (sessionStorage.getItem("yemc-initiative-ad-seen") === "true") {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setIsInitiativeAdOpen(true), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!isInitiativeAdOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsInitiativeAdOpen(false);
+        sessionStorage.setItem("yemc-initiative-ad-seen", "true");
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isInitiativeAdOpen]);
+
+  const closeInitiativeAd = () => {
+    sessionStorage.setItem("yemc-initiative-ad-seen", "true");
+    setIsInitiativeAdOpen(false);
+  };
 
   const highlights = [
     {
@@ -96,6 +133,64 @@ export default function HomePage() {
   ];
   return (
     <div className="min-h-screen bg-slate-950 font-sans selection:bg-violet-500/30 selection:text-violet-200">
+      {isInitiativeAdOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="initiative-ad-title"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeInitiativeAd();
+          }}
+        >
+          <div className="relative grid w-full max-w-5xl overflow-hidden border border-white/15 bg-[#09050f] shadow-2xl md:grid-cols-[1.15fr_0.85fr]">
+            <button
+              type="button"
+              onClick={closeInitiativeAd}
+              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center bg-slate-950/80 text-white transition hover:bg-violet-600"
+              aria-label="Close initiative announcement"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div className="relative min-h-[280px] md:min-h-[520px]">
+              <OptimizedImage
+                src={initiativeImage1}
+                alt="YEMC initiative launch dinner"
+                loading="eager"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+            </div>
+            <div className="flex flex-col justify-center px-7 py-9 text-center md:px-10 md:text-left">
+              <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-300">
+                The Initiative Launch Dinner
+              </p>
+              <h2
+                id="initiative-ad-title"
+                className="mt-4 font-plus-jakarta text-4xl font-extrabold leading-none text-white sm:text-5xl"
+              >
+                100,000
+                <span className="mt-2 block text-transparent bg-clip-text bg-gradient-to-r from-violet-300 to-amber-300">
+                  entrepreneurs
+                </span>
+              </h2>
+              <p className="mt-5 text-xl font-bold text-white">By 2033</p>
+              <p className="mt-4 text-sm leading-6 text-slate-300">
+                YEMC is building a generation of purpose-driven builders,
+                innovators, and leaders shaping Africa&apos;s future.
+              </p>
+              <Link
+                to="/join"
+                onClick={closeInitiativeAd}
+                className="mt-7 inline-flex items-center justify-center gap-2 bg-white px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-violet-100"
+              >
+                Join the movement
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
       <Header />
       <main className="text-center md:text-left">
         <Hero />
