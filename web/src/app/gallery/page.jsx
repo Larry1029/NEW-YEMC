@@ -22,6 +22,14 @@ import galleryImage12 from "../../public/12.jpeg";
 import galleryImage13 from "../../public/13.jpeg";
 import galleryImage14 from "../../public/14.jpeg";
 import galleryImage15 from "../../public/15.jpeg";
+import yemcImage198 from "../../public/632A81(198) - Copy.jpg";
+import yemcImage264 from "../../public/632A81(264) - Copy.jpg";
+import yemcImage296 from "../../public/632A81(296) - Copy.jpg";
+import yemcImage316 from "../../public/632A81(316) - Copy.jpg";
+import yemcImage323 from "../../public/632A81(323) - Copy.jpg";
+import yemcImage464 from "../../public/632A81(464) - Copy.jpg";
+import yemcImage8736 from "../../public/1K3A8736[1].jpg";
+import yemcTeamMeeting from "../../public/IMG_7335.JPG.jpeg";
 
 const galleryImages = [
   ...[galleryImage1, galleryImage2, galleryImage3, galleryImage4, galleryImage5, galleryImage6, galleryImage7, galleryImage8, galleryImage9, galleryImage10, galleryImage11, galleryImage12, galleryImage13, galleryImage14, galleryImage15].map((src, index) => ({
@@ -29,6 +37,46 @@ const galleryImages = [
     title: `YEMC Initiative Dinner ${index + 1}`,
     category: "Initiative",
   })),
+  {
+    src: yemcImage198,
+    title: "YEMC Leadership Moment",
+    category: "YEMC",
+  },
+  {
+    src: yemcImage264,
+    title: "YEMC Conference Experience",
+    category: "Conference",
+  },
+  {
+    src: yemcImage296,
+    title: "YEMC Community",
+    category: "YEMC",
+  },
+  {
+    src: yemcImage316,
+    title: "YEMC Executive Gathering",
+    category: "Conference",
+  },
+  {
+    src: yemcImage323,
+    title: "YEMC Conference Moment",
+    category: "Conference",
+  },
+  {
+    src: yemcImage464,
+    title: "YEMC Leadership Experience",
+    category: "YEMC",
+  },
+  {
+    src: yemcImage8736,
+    title: "YEMC Event",
+    category: "YEMC",
+  },
+  {
+    src: yemcTeamMeeting,
+    title: "YEMC Team Meeting",
+    category: "Team",
+  },
 ];
 
 function MasonryCard({ image, index }) {
