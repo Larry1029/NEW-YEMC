@@ -7,6 +7,21 @@ import Footer from "../components/Footer";
 import OptimizedImage from "../components/OptimizedImage";
 import { ArrowRight, CheckCircle2, Users } from "lucide-react";
 import { Link } from "react-router";
+import initiativeImage1 from "../public/1.jpeg";
+import initiativeImage2 from "../public/2.jpeg";
+import initiativeImage3 from "../public/3.jpeg";
+import initiativeImage4 from "../public/4.jpeg";
+import initiativeImage5 from "../public/5.jpeg";
+import initiativeImage6 from "../public/6.jpeg";
+import initiativeImage7 from "../public/7.jpeg";
+import initiativeImage8 from "../public/8.jpeg";
+import initiativeImage9 from "../public/9.jpeg";
+import initiativeImage10 from "../public/10.jpeg";
+import initiativeImage11 from "../public/11.jpeg";
+import initiativeImage12 from "../public/12.jpeg";
+import initiativeImage13 from "../public/13.jpeg";
+import initiativeImage14 from "../public/14.jpeg";
+import initiativeImage15 from "../public/15.jpeg";
 export default function HomePage() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
@@ -62,11 +77,83 @@ export default function HomePage() {
       description: "Develop market-ready business plans",
     },
   ];
+  const initiativeImages = [
+    initiativeImage1,
+    initiativeImage2,
+    initiativeImage3,
+    initiativeImage4,
+    initiativeImage5,
+    initiativeImage6,
+    initiativeImage7,
+    initiativeImage8,
+    initiativeImage9,
+    initiativeImage10,
+    initiativeImage11,
+    initiativeImage12,
+    initiativeImage13,
+    initiativeImage14,
+    initiativeImage15,
+  ];
   return (
     <div className="min-h-screen bg-slate-950 font-sans selection:bg-violet-500/30 selection:text-violet-200">
       <Header />
       <main className="text-center md:text-left">
         <Hero />
+        <section className="relative isolate overflow-hidden bg-[#09050f] py-10 md:py-16 lg:py-20">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(124,58,237,.28),transparent_38%),radial-gradient(circle_at_10%_85%,rgba(245,158,11,.12),transparent_32%)]" />
+          <div className="relative mx-auto grid max-w-7xl items-stretch gap-8 px-4 md:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:px-10">
+            <div className="flex flex-col justify-center py-3 text-center md:text-left">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-amber-300">
+                The Initiative Launch Dinner
+              </p>
+              <h2 className="font-plus-jakarta text-4xl font-extrabold leading-[0.95] text-white sm:text-5xl lg:text-7xl">
+                100,000
+                <span className="mt-2 block text-transparent bg-clip-text bg-gradient-to-r from-violet-300 to-amber-300">
+                  entrepreneurs
+                </span>
+              </h2>
+              <p className="mt-5 text-xl font-bold text-white md:text-2xl">By 2033</p>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 md:text-base">
+                A YEMC initiative to build a generation of purpose-driven
+                builders, innovators, and leaders who will shape Africa&apos;s
+                future.
+              </p>
+              <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row md:items-start">
+                <Link
+                  to="/join"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-violet-100"
+                >
+                  Join the movement
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-violet-400"
+                >
+                  Explore YEMC
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-1.5 shadow-2xl md:grid-cols-5">
+              {initiativeImages.map((image, index) => (
+                <div
+                  key={index}
+                  className={`${index === 0 ? "col-span-2 row-span-2" : ""} relative min-h-24 overflow-hidden rounded-xl ${index === 0 ? "md:min-h-64" : "md:min-h-32"}`}
+                >
+                  <OptimizedImage
+                    src={image}
+                    alt={`YEMC initiative dinner ${index + 1}`}
+                    loading={index < 5 ? "eager" : "lazy"}
+                    className="h-full w-full object-cover"
+                  />
+                  {index === 0 && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
         <section
           id="about"
           className="overflow-x-clip py-8 md:py-16 lg:py-24 bg-slate-950 border-y border-slate-900"
