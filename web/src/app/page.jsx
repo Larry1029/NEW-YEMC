@@ -101,8 +101,8 @@ export default function HomePage() {
         <Hero />
         <section className="relative isolate overflow-hidden bg-[#09050f] py-10 md:py-16 lg:py-20">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(124,58,237,.28),transparent_38%),radial-gradient(circle_at_10%_85%,rgba(245,158,11,.12),transparent_32%)]" />
-          <div className="relative mx-auto grid max-w-7xl items-stretch gap-8 px-4 md:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:px-10">
-            <div className="flex flex-col justify-center py-3 text-center md:text-left">
+          <div className="relative mx-auto grid items-stretch gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="flex flex-col justify-center px-4 py-3 text-center md:px-6 md:text-left lg:px-10">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-amber-300">
                 The Initiative Launch Dinner
               </p>
@@ -134,17 +134,17 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-1.5 shadow-2xl md:grid-cols-5">
+            <div className="grid grid-cols-3 md:grid-cols-5">
               {initiativeImages.map((image, index) => (
                 <div
                   key={index}
-                  className={`${index === 0 ? "col-span-2 row-span-2" : ""} relative min-h-24 overflow-hidden rounded-xl ${index === 0 ? "md:min-h-64" : "md:min-h-32"}`}
+                  className={`${index === 0 ? "col-span-2 row-span-2" : ""} relative min-h-24 ${index === 0 ? "md:min-h-64" : "md:min-h-32"}`}
                 >
                   <OptimizedImage
                     src={image}
                     alt={`YEMC initiative dinner ${index + 1}`}
                     loading={index < 5 ? "eager" : "lazy"}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover rounded-none"
                   />
                   {index === 0 && (
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
