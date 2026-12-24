@@ -7,68 +7,28 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import OptimizedImage from "../../components/OptimizedImage";
 import { Camera, Heart, Users, Sparkles } from "lucide-react";
+import galleryImage1 from "../../public/1.jpeg";
+import galleryImage2 from "../../public/2.jpeg";
+import galleryImage3 from "../../public/3.jpeg";
+import galleryImage4 from "../../public/4.jpeg";
+import galleryImage5 from "../../public/5.jpeg";
+import galleryImage6 from "../../public/6.jpeg";
+import galleryImage7 from "../../public/7.jpeg";
+import galleryImage8 from "../../public/8.jpeg";
+import galleryImage9 from "../../public/9.jpeg";
+import galleryImage10 from "../../public/10.jpeg";
+import galleryImage11 from "../../public/11.jpeg";
+import galleryImage12 from "../../public/12.jpeg";
+import galleryImage13 from "../../public/13.jpeg";
+import galleryImage14 from "../../public/14.jpeg";
+import galleryImage15 from "../../public/15.jpeg";
 
 const galleryImages = [
-  {
-    src: "https://ucarecdn.com/e14beff5-d58b-41f7-96a2-7fd11feb0cc0/-/format/auto/",
-    title: "YEMC Leadership Team",
-    category: "Team",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
-    title: "Executive Leadership Session",
-    category: "Training",
-  },
-  {
-    src: "https://ucarecdn.com/e44e0eaa-125a-48a9-9d31-91307512c9ad/-/format/auto/",
-    title: "Career Development Workshop",
-    category: "Workshop",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80",
-    title: "Prayer & Worship",
-    category: "Spiritual",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1560439514-4e9645039924?auto=format&fit=crop&w=800&q=80",
-    title: "One-on-One Mentorship",
-    category: "Mentorship",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80",
-    title: "Strategic Planning Session",
-    category: "Strategy",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
-    title: "Collaborative Networking",
-    category: "Community",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
-    title: "Team Brainstorming",
-    category: "Team",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
-    title: "Business Conference",
-    category: "Training",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80",
-    title: "Executive Mastermind",
-    category: "Workshop",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=800&q=80",
-    title: "Worship & Reflection",
-    category: "Spiritual",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
-    title: "Leadership Training",
-    category: "Training",
-  },
+  ...[galleryImage1, galleryImage2, galleryImage3, galleryImage4, galleryImage5, galleryImage6, galleryImage7, galleryImage8, galleryImage9, galleryImage10, galleryImage11, galleryImage12, galleryImage13, galleryImage14, galleryImage15].map((src, index) => ({
+    src,
+    title: `YEMC Initiative Dinner ${index + 1}`,
+    category: "Initiative",
+  })),
 ];
 
 function MasonryCard({ image, index }) {
@@ -81,14 +41,14 @@ function MasonryCard({ image, index }) {
       initial={{ opacity: 0, y: 40, scale: 0.98 }}
       animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.98 }}
       transition={{ type: "spring", stiffness: 100, damping: 20, delay: (index % 6) * 0.1 }}
-      className="group relative w-full overflow-hidden rounded-3xl border border-white/5 bg-white/5 backdrop-blur-sm cursor-pointer"
+      className="group relative w-full overflow-hidden border border-white/5 bg-white/5 backdrop-blur-sm cursor-pointer"
     >
-      <div className="relative overflow-hidden w-full h-full">
+      <div className="relative overflow-hidden w-full">
         <OptimizedImage
           src={image.src}
           alt={image.title}
           loading="lazy"
-          className="w-full h-auto block object-cover group-hover:scale-105 group-hover:rotate-1 transition-transform duration-700 ease-out"
+          className="w-full h-auto block object-contain group-hover:scale-[1.02] transition-transform duration-700 ease-out"
         />
         {/* Elegant transparent overlay with slide-up textual content */}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out flex flex-col justify-end translate-y-4 group-hover:translate-y-0">
@@ -118,8 +78,8 @@ function ParallaxSection() {
     <div ref={ref} className="relative h-[400px] md:h-[600px] overflow-hidden my-16 rounded-[40px] shadow-2xl border border-white/10 mx-4 md:mx-6 lg:mx-10">
       <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
         <OptimizedImage
-          src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80"
-          alt="Parallax Background"
+          src={galleryImage1}
+          alt="YEMC initiative launch dinner"
           className="w-full h-full object-cover opacity-60 mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950"></div>
@@ -295,12 +255,12 @@ export default function GalleryPage() {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="group relative rounded-3xl overflow-hidden border border-white/5 bg-slate-900/50 aspect-[4/3] shadow-lg cursor-pointer"
+                  className="group relative overflow-hidden border border-white/5 bg-slate-900/50 shadow-lg cursor-pointer"
                 >
                   <OptimizedImage
                     src={image.src}
                     alt={image.title}
-                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                    className="block h-auto w-full object-contain opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070914] via-transparent to-transparent opacity-90"></div>
                   <div className="absolute bottom-0 left-0 p-8">
